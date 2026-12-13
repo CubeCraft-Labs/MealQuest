@@ -18,9 +18,12 @@ permissions:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    name: ${{ github.base_ref == 'main' && 'test' || github.base_ref == 'dev' && 'feature-functional-tests' || startsWith(github.base_ref, 'feature/') && 'task-unit-tests' || 'ci' }}
+    runs-on: ccl-private-ci
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-go@v5
         with:
